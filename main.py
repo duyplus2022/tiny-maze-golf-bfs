@@ -3,11 +3,12 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict, deque
+from dataclasses import dataclass, field
 for file in os.listdir('/input'):
     sys.stdout = open('/output/' + file[:-2] + 'out', 'w')
     for line in open('/input/' + file).read().split(' ')[1:]:
-        b = line.find('\n', line.find('\n') + 1) - line.find('\n')
-        dist = [-('#' < token) for token in line + '\n' * b]
+        b = int(line.split()[0]) + 1
+        dist = list(-('#' < token) for token in line + '\n' * b)
         start = line.find('E')
         dist[start] = 0
         queue = deque([start])
