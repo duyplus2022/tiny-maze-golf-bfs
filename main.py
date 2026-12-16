@@ -1,12 +1,13 @@
+import math
 import os
 import re
 import sys
 from collections import Counter, defaultdict, deque
-for name in os.listdir('/input'):
-    sys.stdout = open('/output/' + name[:-2] + 'out', 'w')
-    for line in re.split(r'\d+ \d+\n', open('/input/' + name).read())[1:]:
-        b = line.find('\n') + 1
-        dist = [-('#' < token) for token in line] + [0] * b
+for file in os.listdir('/input'):
+    sys.stdout = open('/output/' + file[:-2] + 'out', 'w')
+    for line in open('/input/' + file).read().split(' ')[1:]:
+        b = line.find('\n', line.find('\n') + 1) - line.find('\n')
+        dist = [-('#' < token) for token in line + '\n' * b]
         start = line.find('E')
         dist[start] = 0
         queue = deque([start])
